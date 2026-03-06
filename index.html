@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fahim Rahman — Tech Educator & Software Engineer | Abu Dhabi</title>
+    <meta name="description" content="Fahim Rahman M is a software engineer and tech educator based in Abu Dhabi, teaching coding to learners of all ages — from 5-year-olds to career-switching adults.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========== CSS VARIABLES ========== */
+        :root {
+            --bg: #FAFAF8;
+            --primary: #1B4D3E;
+            --accent: #E8A838;
+            --text: #1A1A1A;
+            --card-bg: #FFFFFF;
+            --muted: #6B7280;
+            --shadow: 0 2px 20px rgba(0,0,0,0.07);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.12);
+            --radius: 16px;
+            --font-heading: 'Playfair Display', Georgia, serif;
+            --font-body: 'Nunito', 'Segoe UI', sans-serif;
+        }
+
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+        img { max-width: 100%; display: block; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* ========== REUSABLE ========== */
+        .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+        .section-label {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+        .section-headline {
+            font-family: var(--font-heading);
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            color: var(--primary);
+            margin-bottom: 16px;
+            line-height: 1.25;
+        }
+        .section-subtext {
+            font-size: 1.1rem;
+            color: var(--muted);
+            max-width: 600px;
+            margin-bottom: 48px;
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== NAVIGATION ========== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            padding: 0 24px;
+        }
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+        .nav-logo {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+            position: relative;
+            padding-bottom: 4px;
+            transition: color 0.3s ease;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 2px;
+            width: 0;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a:hover::after { width: 100%; }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+        }
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2.5px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: calc(100vh - 72px);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(27,77,62,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 30%, rgba(232,168,56,0.1) 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 80%, rgba(27,77,62,0.05) 0%, transparent 50%),
+                linear-gradient(135deg, #FAFAF8 0%, #f5f0e8 50%, #f0f5f2 100%);
+        }
+        .hero-content { text-align: center; max-width: 780px; margin: 0 auto; padding: 80px 24px; }
+        .hero-headline {
+            font-family: var(--font-heading);
+            font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+            color: var(--primary);
+            line-height: 1.2;
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards;
+        }
+        .hero-sub {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            color: var(--muted);
+            max-width: 640px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeUp 0.6s ease 0.2s forwards;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 0.6s ease 0.4s forwards;
+        }
+        .btn-primary, .btn-secondary {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 2px solid var(--primary);
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: scale(1.03);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+        }
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: scale(1.03);
+        }
+
+        /* ========== ABOUT ========== */
+        .about { padding: 80px 0; }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-text p {
+            font-size: 1.05rem;
+            color: #444;
+            margin-bottom: 16px;
+            line-height: 1.85;
+        }
+        .credentials {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 36px;
+        }
+        .credential-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--card-bg);
+            padding: 14px 18px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+            animation: pulse 2.5s ease-in-out infinite;
+        }
+        .credential-badge:nth-child(2) { animation-delay: 0.3s; }
+        .credential-badge:nth-child(3) { animation-delay: 0.6s; }
+        .credential-badge:nth-child(4) { animation-delay: 0.9s; }
+        .credential-icon { font-size: 1.3rem; }
+        .profile-placeholder {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), #2a6b56);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            border: 5px solid var(--accent);
+            box-shadow: 0 0 0 10px rgba(232,168,56,0.15);
+            position: relative;
+        }
+        .profile-initials {
+            font-family: var(--font-heading);
+            font-size: 5rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 4px;
+        }
+        .profile-caption {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        /* ========== CURRICULUM ========== */
+        .curriculum { padding: 80px 0; background: #f5f3ee; }
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+            margin-bottom: 48px;
+        }
+        .course-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 32px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .course-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+        .course-card.amber::before { background: var(--accent); }
+        .course-card.orange::before { background: #F59E0B; }
+        .course-card.teal::before { background: var(--primary); }
+        .course-card.green::before { background: #34D399; }
+        .age-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .age-badge.amber-bg { background: #FFF3CD; color: #92400E; }
+        .age-badge.orange-bg { background: #FFF0E6; color: #9A3412; }
+        .age-badge.teal-bg { background: #E8F4F8; color: var(--primary); }
+        .age-badge.green-bg { background: #F0F7F4; color: #166534; }
+        .course-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+        .tools-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+        .tool-chip {
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: #f1f5f9;
+            color: var(--primary);
+        }
+        .course-card ul { margin-bottom: 16px; }
+        .course-card ul li {
+            font-size: 0.95rem;
+            color: #555;
+            padding: 4px 0 4px 20px;
+            position: relative;
+            line-height: 1.6;
+        }
+        .course-card ul li::before {
+            content: '•';
+            position: absolute;
+            left: 4px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+        .build-highlight {
+            background: linear-gradient(135deg, #f0f7f4, #f8f6f0);
+            border-left: 3px solid var(--accent);
+            padding: 12px 16px;
+            border-radius: 0 10px 10px 0;
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .build-highlight span { color: var(--accent); }
+
+        /* Professional Track Divider */
+        .pro-divider {
+            text-align: center;
+            margin: 20px 0 40px;
+            position: relative;
+        }
+        .pro-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent);
+            opacity: 0.3;
+        }
+        .pro-divider-label {
+            display: inline-block;
+            background: #f5f3ee;
+            padding: 6px 24px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--accent);
+            position: relative;
+        }
+
+        /* .NET Standalone Card */
+        .pro-card {
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .pro-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+        .pro-card-left {
+            background: var(--primary);
+            padding: 40px 36px;
+            color: #fff;
+        }
+        .pro-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+        .pro-card-left h3 {
+            font-family: var(--font-heading);
+            font-size: 1.7rem;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        .pro-card-left .pro-desc {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.75);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+        .pro-card-left .tools-row .tool-chip {
+            background: transparent;
+            border: 1.5px solid var(--accent);
+            color: var(--accent);
+        }
+        .pro-card-right {
+            background: #fff;
+            padding: 40px 36px;
+        }
+        .pro-card-right .learn-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+        .pro-card-right ul { margin-bottom: 24px; }
+        .pro-card-right ul li {
+            font-size: 0.93rem;
+            color: #555;
+            padding: 5px 0 5px 20px;
+            position: relative;
+            line-height: 1.65;
+        }
+        .pro-card-right ul li::before {
+            content: '•';
+            position: absolute;
+            left: 4px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+        .pro-credibility {
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-style: italic;
+            margin-top: 16px;
+            line-height: 1.6;
+        }
+
+        /* ========== MY WORK ========== */
+        .work { padding: 80px 0; }
+        .featured-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 40px;
+            border-left: 5px solid var(--primary);
+            margin-bottom: 32px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .featured-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+        .featured-tag {
+            display: inline-block;
+            background: #FFF3CD;
+            color: #92400E;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .featured-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.7rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+        .featured-card p {
+            font-size: 1.02rem;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 24px;
+            max-width: 700px;
+        }
+        .featured-card .btn-primary { display: inline-block; }
+        .featured-note {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: 12px;
+            font-style: italic;
+        }
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .work-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 28px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .work-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+        .work-card p {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.75;
+        }
+        .work-card-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+        .github-link {
+            text-align: center;
+            font-size: 1rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .github-link a {
+            color: var(--primary);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 2px;
+            transition: color 0.3s ease;
+        }
+        .github-link a:hover { color: var(--accent); }
+
+        /* ========== CONTACT ========== */
+        .contact { padding: 80px 0; background: #f5f3ee; }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .contact-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 32px;
+            text-align: center;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .contact-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+        .contact-card-icon { font-size: 2rem; margin-bottom: 12px; }
+        .contact-card h4 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .contact-card p, .contact-card a {
+            font-size: 0.95rem;
+            color: var(--muted);
+            word-break: break-all;
+        }
+        .contact-card a:hover { color: var(--primary); }
+        .contact-cta { text-align: center; }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--primary);
+            color: rgba(255,255,255,0.85);
+            padding: 40px 0;
+            text-align: center;
+        }
+        .footer p { font-size: 0.9rem; margin-bottom: 12px; }
+        .footer-links { display: flex; gap: 24px; justify-content: center; }
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.85rem;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover { color: var(--accent); }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 900px) {
+            .about-grid { grid-template-columns: 1fr; text-align: center; }
+            .about-grid .profile-side { order: -1; margin-bottom: 40px; }
+            .credentials { grid-template-columns: repeat(2, 1fr); justify-items: center; }
+            .course-grid { grid-template-columns: 1fr; }
+            .pro-card { grid-template-columns: 1fr; }
+            .work-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: #fff;
+                flex-direction: column;
+                padding: 24px;
+                gap: 20px;
+                border-bottom: 1px solid rgba(0,0,0,0.06);
+                box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            }
+            .nav-links.open { display: flex; }
+            .hamburger { display: flex; }
+            .credentials { grid-template-columns: 1fr; }
+            .hero-content { padding: 60px 20px; }
+            .about, .curriculum, .work, .contact { padding: 48px 0; }
+            .featured-card { padding: 24px; }
+            .pro-card-left, .pro-card-right { padding: 28px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="nav-logo">Fahim Rahman</a>
+            <div class="nav-links" id="navLinks">
+                <a href="#about">About</a>
+                <a href="#curriculum">What I Teach</a>
+                <a href="#work">My Work</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Open navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-headline">I Help People Learn Tech — At Any Age</h1>
+                <p class="hero-sub">From 5-year-olds discovering coding for the first time, to adults building real AI projects — I teach programming in a way that actually makes sense.</p>
+                <div class="hero-buttons">
+                    <a href="#curriculum" class="btn-primary">Explore My Courses ↓</a>
+                    <a href="#contact" class="btn-secondary">Get in Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <p class="section-label">ABOUT</p>
+                    <h2 class="section-headline">A Software Engineer Who Loves to Teach</h2>
+                    <p>I'm Fahim, a software engineer based in Abu Dhabi with over 2 years of professional experience building real software used by insurance companies, financial institutions, and startups across the UAE. I've worked with artificial intelligence, built systems that handle hundreds of thousands of users, and contributed to technology research in India.</p>
+                    <p>Today, I channel that real-world experience into teaching — because the best teachers are people who actually do the work. Whether you're 6 years old and curious about computers, or an adult looking to switch careers into tech, I'll meet you where you are.</p>
+                    <p>I'm currently enrolled at 42 Abu Dhabi, one of the world's most selective coding schools, where learning never stops.</p>
+                    <div class="credentials">
+                        <div class="credential-badge"><span class="credential-icon">🏢</span> 2+ Years Industry Experience</div>
+                        <div class="credential-badge"><span class="credential-icon">🎓</span> B.Tech Computer Science</div>
+                        <div class="credential-badge"><span class="credential-icon">📜</span> Stanford ML Certified</div>
+                        <div class="credential-badge"><span class="credential-icon">🏫</span> 42 Abu Dhabi Student</div>
+                    </div>
+                </div>
+                <div class="profile-side reveal">
+                    <div class="profile-placeholder">
+                        <span class="profile-initials">FR</span>
+                    </div>
+                    <p class="profile-caption">Photo coming soon</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CURRICULUM ========== -->
+    <section class="curriculum" id="curriculum">
+        <div class="container">
+            <div class="reveal">
+                <p class="section-label">CURRICULUM</p>
+                <h2 class="section-headline">A Course for Every Age</h2>
+                <p class="section-subtext">Four age-based learning tracks — plus a professional course for anyone ready to build real-world software.</p>
+            </div>
+
+            <div class="course-grid">
+                <!-- Card 1: Ages 5-7 -->
+                <div class="course-card amber reveal" id="course-1">
+                    <span class="age-badge amber-bg">Ages 5–7</span>
+                    <h3>First Steps in Tech</h3>
+                    <div class="tools-row">
+                        <span class="tool-chip">Scratch</span>
+                    </div>
+                    <ul>
+                        <li>Think like a computer using colourful drag-and-drop blocks</li>
+                        <li>Create animated stories and simple games</li>
+                        <li>No reading required — fully visual and playful</li>
+                    </ul>
+                    <div class="build-highlight"><span>They'll build:</span> A moving character that follows their own instructions</div>
+                </div>
+
+                <!-- Card 2: Ages 7-13 -->
+                <div class="course-card orange reveal" id="course-2">
+                    <span class="age-badge orange-bg">Ages 7–13</span>
+                    <h3>Young Problem Solvers</h3>
+                    <div class="tools-row">
+                        <span class="tool-chip">Scratch</span>
+                        <span class="tool-chip">Python</span>
+                    </div>
+                    <ul>
+                        <li>Build more complex games and interactive projects</li>
+                        <li>Write their first real lines of code in Python</li>
+                        <li>Learn to break big problems into small, solvable steps</li>
+                    </ul>
+                    <div class="build-highlight"><span>They'll build:</span> Their own quiz game or simple calculator</div>
+                </div>
+
+                <!-- Card 3: Ages 14-18 -->
+                <div class="course-card teal reveal" id="course-3">
+                    <span class="age-badge teal-bg">Ages 14–18</span>
+                    <h3>Teen Engineers</h3>
+                    <div class="tools-row">
+                        <span class="tool-chip">Python</span>
+                        <span class="tool-chip">C</span>
+                        <span class="tool-chip">Arduino</span>
+                        <span class="tool-chip">AI Basics</span>
+                    </div>
+                    <ul>
+                        <li>Python programming — build real, useful programs</li>
+                        <li>How computers actually work (C programming)</li>
+                        <li>Hands-on hardware: LEDs, sensors, and motors with Arduino</li>
+                        <li>What Artificial Intelligence is and how to use it</li>
+                    </ul>
+                    <div class="build-highlight"><span>They'll build:</span> A working Arduino project + a Python application</div>
+                </div>
+
+                <!-- Card 4: Ages 18+ -->
+                <div class="course-card green reveal" id="course-4">
+                    <span class="age-badge green-bg">Ages 18+</span>
+                    <h3>Future Professionals</h3>
+                    <div class="tools-row">
+                        <span class="tool-chip">Python</span>
+                        <span class="tool-chip">C</span>
+                        <span class="tool-chip">Django</span>
+                        <span class="tool-chip">SQL</span>
+                        <span class="tool-chip">AI</span>
+                        <span class="tool-chip">Computer Vision</span>
+                    </div>
+                    <ul>
+                        <li>Advanced programming — industry-level Python and C</li>
+                        <li>Build complete websites and web apps from scratch</li>
+                        <li>Work with databases and understand how data is stored and managed</li>
+                        <li>Deep dive into AI: image recognition, language models, real deployments</li>
+                    </ul>
+                    <div class="build-highlight"><span>They'll build:</span> A full portfolio-worthy project to show employers</div>
+                </div>
+            </div>
+
+            <!-- Professional Track Divider -->
+            <div class="pro-divider reveal">
+                <span class="pro-divider-label">ALSO AVAILABLE — PROFESSIONAL TRACK</span>
+            </div>
+
+            <!-- .NET Full-Stack Card -->
+            <div class="pro-card reveal" id="course-pro">
+                <div class="pro-card-left">
+                    <span class="pro-badge">PROFESSIONAL COURSE</span>
+                    <h3>.NET Full-Stack Development</h3>
+                    <p class="pro-desc">For career switchers &amp; university students ready to build real software.</p>
+                    <div class="tools-row">
+                        <span class="tool-chip">C#</span>
+                        <span class="tool-chip">ASP.NET Core</span>
+                        <span class="tool-chip">Entity Framework</span>
+                        <span class="tool-chip">SQL Server</span>
+                        <span class="tool-chip">Angular</span>
+                        <span class="tool-chip">REST APIs</span>
+                        <span class="tool-chip">Azure DevOps</span>
+                        <span class="tool-chip">Docker</span>
+                    </div>
+                </div>
+                <div class="pro-card-right">
+                    <p class="learn-label">What you'll learn</p>
+                    <ul>
+                        <li>How professional software is built — from database to user interface</li>
+                        <li>Backend development: build the engine that powers web applications</li>
+                        <li>Connect your app to a database and manage real data securely</li>
+                        <li>Build clean, interactive front-end interfaces with Angular</li>
+                        <li>Use industry tools like Git, Docker, and cloud deployment pipelines</li>
+                        <li>Follow the same patterns used by professional software teams worldwide</li>
+                    </ul>
+                    <div class="build-highlight"><span>You'll build:</span> A complete, deployable web application with login, data management, and a live front-end — ready to show in a job interview</div>
+                    <p class="pro-credibility">Taught by an engineer with 2+ years delivering production .NET systems for UAE insurance and financial companies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== MY WORK ========== -->
+    <section class="work" id="work">
+        <div class="container">
+            <div class="reveal">
+                <p class="section-label">MY WORK</p>
+                <h2 class="section-headline">Real Projects. Real Results.</h2>
+                <p class="section-subtext">I don't just teach theory — I build things. Here's a sample.</p>
+            </div>
+
+            <!-- Featured Project -->
+            <div class="featured-card reveal">
+                <span class="featured-tag">🏆 Hackathon Project — Built in 3 Days</span>
+                <h3>Planor.ai</h3>
+                <p>An AI-powered study plan creator built specifically for teachers who work with students with autism. Designed for teachers at Al Karama School, it helps educators generate personalised, structured learning plans quickly and easily.</p>
+                <a href="https://alkaramahack-production.up.railway.app/" target="_blank" rel="noopener" class="btn-primary">View Live Project →</a>
+                <p class="featured-note">Built in just 3 days at a hackathon</p>
+            </div>
+
+            <!-- Smaller Work Cards -->
+            <div class="work-grid">
+                <div class="work-card reveal">
+                    <div class="work-card-icon">📄</div>
+                    <p>A smart document scanner that automatically reads and sorts files with 99% accuracy — reducing manual paperwork by 85%.</p>
+                </div>
+                <div class="work-card reveal">
+                    <div class="work-card-icon">🤖</div>
+                    <p>An AI recommendation system that suggests the right insurance products to customers automatically, saving hours of manual work.</p>
+                </div>
+                <div class="work-card reveal">
+                    <div class="work-card-icon">🌾</div>
+                    <p>A computer vision tool used in agriculture to check crop spacing and plant health from photos taken in the field.</p>
+                </div>
+            </div>
+
+            <div class="github-link reveal">
+                More projects on GitHub → <a href="https://github.com/AlgRizmiCE780" target="_blank" rel="noopener">github.com/AlgRizmiCE780</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="reveal">
+                <p class="section-label">CONTACT</p>
+                <h2 class="section-headline">Let's Build Something Together</h2>
+                <p class="section-subtext">Whether you're a parent, a student, or a school — I'd love to hear from you.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card reveal">
+                    <div class="contact-card-icon">📧</div>
+                    <h4>Email</h4>
+                    <a href="mailto:rahmanbinfaruq@outlook.com">rahmanbinfaruq@outlook.com</a>
+                </div>
+                <div class="contact-card reveal">
+                    <div class="contact-card-icon">📱</div>
+                    <h4>Phone</h4>
+                    <p>+971 562074075</p>
+                </div>
+                <div class="contact-card reveal">
+                    <div class="contact-card-icon">💼</div>
+                    <h4>LinkedIn</h4>
+                    <a href="https://linkedin.com/in/rahmanbinfaruq" target="_blank" rel="noopener">linkedin.com/in/rahmanbinfaruq</a>
+                </div>
+            </div>
+
+            <div class="contact-cta reveal">
+                <a href="mailto:rahmanbinfaruq@outlook.com" class="btn-primary">Send Me an Email</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 Fahim Rahman M · Abu Dhabi, UAE</p>
+            <div class="footer-links">
+                <a href="https://linkedin.com/in/rahmanbinfaruq" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://github.com/AlgRizmiCE780" target="_blank" rel="noopener">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // Mobile Navigation Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+
+        // Close mobile menu on link click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // Scroll Reveal with IntersectionObserver
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    // Stagger the animation for curriculum cards
+                    const el = entry.target;
+                    const parent = el.closest('.course-grid');
+                    if (parent) {
+                        const siblings = Array.from(parent.querySelectorAll('.reveal'));
+                        const idx = siblings.indexOf(el);
+                        el.style.transitionDelay = `${idx * 100}ms`;
+                    }
+
+                    // Stagger for work grid
+                    const workParent = el.closest('.work-grid');
+                    if (workParent) {
+                        const siblings = Array.from(workParent.querySelectorAll('.reveal'));
+                        const idx = siblings.indexOf(el);
+                        el.style.transitionDelay = `${idx * 100}ms`;
+                    }
+
+                    // Special slide-in for .NET card
+                    if (el.id === 'course-pro') {
+                        el.style.transition = 'opacity 0.7s ease 0.4s, transform 0.7s ease 0.4s';
+                        el.style.transform = 'translateX(-30px)';
+                        requestAnimationFrame(() => {
+                            el.classList.add('visible');
+                            el.style.transform = 'translateX(0)';
+                        });
+                    } else {
+                        el.classList.add('visible');
+                    }
+
+                    revealObserver.unobserve(el);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Active nav link highlighting on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navAnchors = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navAnchors.forEach(a => {
+                a.style.color = '';
+                if (a.getAttribute('href') === '#' + current) {
+                    a.style.color = 'var(--primary)';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
